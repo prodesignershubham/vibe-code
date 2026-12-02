@@ -59,20 +59,19 @@ export default function Overlay({
           <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-[#121212]/60 px-4 py-1.5 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b]" />
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-300">
-              Interactive Portfolio &middot; 2026
+              Interface Studies
             </span>
           </div>
 
           <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)] sm:text-6xl md:text-7xl lg:text-8xl">
-            Julian Mercer.
+            An experiment
             <span className="mt-2 block bg-gradient-to-b from-white via-zinc-200 to-amber-200/80 bg-clip-text font-normal text-transparent">
-              Creative Developer.
+              in web motion
             </span>
           </h1>
 
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-zinc-300/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-base">
-            Architecting cinematic web interfaces, real-time graphics, and
-            high-craft digital products.
+            Scroll to move through the sequence at your own pace.
           </p>
         </motion.div>
 
@@ -83,14 +82,14 @@ export default function Overlay({
         >
           <div className="max-w-xl rounded-2xl border border-white/[0.08] bg-[#121212]/55 p-6 backdrop-blur-md sm:p-8">
             <span className="font-mono text-xs uppercase tracking-[0.24em] text-amber-400/90">
-              01 / Narrative &amp; Motion
+              02 / 03
             </span>
             <h2 className="mt-3 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
-              I build digital experiences.
+              Pause on any frame
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Every frame, transition, and micro-interaction is choreographed to
-              respond with physical weight and sub-millisecond fluidity.
+              The sequence follows your scroll. Move back up to replay a moment
+              or look more closely.
             </p>
           </div>
         </motion.div>
@@ -102,14 +101,14 @@ export default function Overlay({
         >
           <div className="max-w-xl rounded-2xl border border-white/[0.08] bg-[#121212]/55 p-6 backdrop-blur-md sm:p-8">
             <span className="font-mono text-xs uppercase tracking-[0.24em] text-amber-400/90">
-              02 / Craft &amp; Systems
+              03 / 03
             </span>
             <h2 className="mt-3 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
-              Bridging design and engineering.
+              Four interface concepts
             </h2>
             <p className="ml-auto mt-4 max-w-md text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Combining art-directed minimalism with deterministic TypeScript,
-              canvas pipelines, and resilient front-end architecture.
+              Explore ideas for interactive graphics, gesture controls, sound,
+              and network monitoring.
             </p>
           </div>
         </motion.div>
@@ -124,7 +123,10 @@ export default function Overlay({
               className="h-full w-full origin-left bg-gradient-to-r from-amber-400 to-amber-200"
             />
           </div>
-          <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400">
+          <span
+            aria-hidden="true"
+            className="font-mono text-[11px] tracking-[0.18em] text-zinc-400"
+          >
             SEQ {formattedFrame}/{formattedTotal}
           </span>
         </div>
@@ -134,9 +136,10 @@ export default function Overlay({
           className="flex items-center gap-2 text-zinc-300"
         >
           <span className="font-mono text-[11px] uppercase tracking-[0.22em]">
-            Scroll to scrub
+            Scroll to explore
           </span>
           <motion.span
+            aria-hidden="true"
             animate={{ y: [0, 4, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           >

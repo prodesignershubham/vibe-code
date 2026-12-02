@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Julian Mercer — Creative Developer & Design Engineer",
+  title: "Interface Studies",
   description:
-    "Interactive scrollytelling portfolio showcasing real-time Canvas motion, WebGL graphics, and high-craft Next.js engineering.",
+    "An experiment in web motion: a scroll-controlled intro sequence and four interface concepts for graphics, gestures, sound, and network monitoring.",
 };
 
 export default function RootLayout({

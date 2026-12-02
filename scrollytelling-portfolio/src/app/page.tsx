@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import ScrollyCanvas from "@/components/ScrollyCanvas";
 import Projects from "@/components/Projects";
-import Capabilities from "@/components/Capabilities";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -10,7 +9,6 @@ export default function Home() {
       <Navbar />
       <ScrollyCanvas />
       <Projects />
-      <Capabilities />
       <Footer />
     </main>
   );

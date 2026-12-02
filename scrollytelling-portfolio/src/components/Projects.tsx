@@ -2,107 +2,71 @@
 
 import { useEffect, useState, MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Sparkles, X, Layers, Cpu, Gauge } from "lucide-react";
+import { ArrowUpRight, Sparkles, X, Lightbulb, Compass } from "lucide-react";
 
-export interface ProjectCaseStudy {
+export interface ProjectConcept {
   id: string;
   index: string;
   title: string;
   category: string;
-  year: string;
   summary: string;
   image: string;
-  tags: string[];
-  metrics: { label: string; value: string }[];
-  challenge: string;
-  architecture: string;
-  liveUrl: string;
+  idea: string;
+  explores: string;
 }
 
-const PROJECTS: ProjectCaseStudy[] = [
+const PROJECTS: ProjectConcept[] = [
   {
     id: "aether-engine",
     index: "01",
     title: "Aether Engine",
-    category: "WebGL Shader & Particle Studio",
-    year: "2026",
+    category: "Graphics",
     summary:
-      "Browser-native GPU particle simulation and refractive glass shader playground engineered for real-time creative direction.",
+      "A concept for a browser playground where you could shape a scene with particles, light, and reflections.",
     image: "/projects/aether-engine.jpg",
-    tags: ["Next.js", "Three.js", "GLSL", "TypeScript"],
-    metrics: [
-      { label: "Frame Budget", value: "120 FPS" },
-      { label: "Active Particles", value: "2.4M" },
-      { label: "Bundle Core", value: "42 KB" },
-    ],
-    challenge:
-      "Traditional browser shader editors stutter under multi-pass bloom and caustic refraction at high particle counts.",
-    architecture:
-      "Built a ping-pong FBO compute pipeline with instanced buffer geometry, offloading all physics integration to custom GLSL vertex passes.",
-    liveUrl: "https://aether-engine.example.com",
+    idea:
+      "A playground in the browser where you could adjust particles, light, and reflective surfaces and see the scene respond as you change each one.",
+    explores:
+      "How direct controls for particles, lighting, and reflections could make shaping a graphic scene feel immediate and approachable.",
   },
   {
     id: "kinetix-os",
     index: "02",
     title: "Kinetix OS",
-    category: "Spatial Design System",
-    year: "2025",
+    category: "Gestures",
     summary:
-      "A physics-driven component architecture and gesture runtime bridging desktop browsers and spatial computing viewports.",
+      "A design system concept that explores how interface elements could follow a gesture and settle when released.",
     image: "/projects/kinetix-os.jpg",
-    tags: ["React 18", "Framer Motion", "Tailwind", "WCAG AAA"],
-    metrics: [
-      { label: "Components", value: "64+" },
-      { label: "Spring Latency", value: "<4ms" },
-      { label: "Adoption", value: "18 Teams" },
-    ],
-    challenge:
-      "Design tokens and spring curves drifted inconsistently across Web, iOS, and spatial glass surfaces.",
-    architecture:
-      "Unified motion primitives into a deterministic spring solver with zero-runtime CSS variables and hardware-composited transform layers.",
-    liveUrl: "https://kinetix-os.example.com",
+    idea:
+      "A set of interface elements designed to follow your finger or cursor while you drag them, then settle into place when you let go.",
+    explores:
+      "How consistent gesture behavior across components could make an interface feel connected to your movements.",
   },
   {
     id: "vespera-audio",
     index: "03",
     title: "Vespera Audio",
-    category: "Generative Soundscape Synth",
-    year: "2025",
+    category: "Sound",
     summary:
-      "Interactive spatial audio instrument pairing WebAudio DSP synthesis with sculpted acoustic waveform visuals.",
+      "A digital instrument concept that pairs sound controls with a waveform so you could see how each adjustment changes the sound.",
     image: "/projects/vespera-audio.jpg",
-    tags: ["WebAudio API", "Canvas 2D", "AudioWorklet", "Next.js"],
-    metrics: [
-      { label: "DSP Jitter", value: "0.2ms" },
-      { label: "Polyphony", value: "32 Voices" },
-      { label: "Render Loop", value: "60 FPS" },
-    ],
-    challenge:
-      "Main-thread audio modulation caused visible frame drops whenever users manipulated harmonic envelopes.",
-    architecture:
-      "Isolated granular synthesis inside dedicated AudioWorklet processors synchronized via SharedArrayBuffer to an offscreen-ready canvas visualizer.",
-    liveUrl: "https://vespera-audio.example.com",
+    idea:
+      "A digital instrument with sound controls placed next to a live waveform, so each adjustment would be visible as well as audible.",
+    explores:
+      "How pairing what you hear with what you see could make it easier to understand the effect of each sound control.",
   },
   {
     id: "chronos-labs",
     index: "04",
     title: "Chronos Labs",
-    category: "Edge Telemetry Platform",
-    year: "2026",
+    category: "Network monitoring",
     summary:
-      "High-frequency observability cockpit visualizing global edge compute latency across 300+ points of presence.",
+      "A dashboard concept for comparing network response times across regions and spotting where delays appear.",
     image: "/projects/chronos-labs.jpg",
-    tags: ["Next.js 14", "WebSockets", "Canvas", "Edge Runtime"],
-    metrics: [
-      { label: "Events / Sec", value: "140K" },
-      { label: "TTFB", value: "18ms" },
-      { label: "Uptime SLA", value: "99.99%" },
-    ],
-    challenge:
-      "DOM-based charting libraries collapsed under streaming telemetry bursts exceeding 100,000 data points per minute.",
-    architecture:
-      "Replaced SVG charts with a ring-buffered HTML5 Canvas renderer and incremental binary WebSocket frames for effortless scrubbing.",
-    liveUrl: "https://chronos-labs.example.com",
+    idea:
+      "A dashboard that would show network response times side by side for different regions, with delays highlighted as they appear.",
+    explores:
+      "How a clear regional comparison could help someone spot where and when a network slows down.",
   },
 ];
 
@@ -111,9 +75,9 @@ function ProjectCard({
   index,
   onSelect,
 }: {
-  project: ProjectCaseStudy;
+  project: ProjectConcept;
   index: number;
-  onSelect: (project: ProjectCaseStudy) => void;
+  onSelect: (project: ProjectConcept) => void;
 }) {
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
 
@@ -139,6 +103,7 @@ function ProjectCard({
       onClick={() => onSelect(project)}
       role="button"
       tabIndex={0}
+      aria-label={`View concept: ${project.title}`}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -161,7 +126,7 @@ function ProjectCard({
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-[#0c0c0d]">
         <img
           src={project.image}
-          alt={`${project.title} visual showcase`}
+          alt=""
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/20 to-transparent" />
@@ -169,9 +134,9 @@ function ProjectCard({
         {/* Top Badges */}
         <div className="absolute inset-x-4 top-4 flex items-center justify-between">
           <span className="rounded-full border border-white/10 bg-[#121212]/70 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-zinc-300 backdrop-blur-md">
-            {project.index} / {project.year}
+            {project.index} / {String(PROJECTS.length).padStart(2, "0")}
           </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#121212]/70 text-zinc-300 backdrop-blur-md transition-all duration-300 group-hover:border-amber-400/50 group-hover:bg-amber-400/15 group-hover:text-amber-300">
+          <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#121212]/70 text-zinc-300 backdrop-blur-md transition-all duration-300 group-hover:border-amber-400/50 group-hover:bg-amber-400/15 group-hover:text-amber-300">
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
@@ -191,31 +156,12 @@ function ProjectCard({
           </p>
         </div>
 
-        {/* Metrics + Tags */}
-        <div className="mt-6 space-y-5 border-t border-white/[0.06] pt-5">
-          <div className="grid grid-cols-3 gap-3">
-            {project.metrics.map((metric) => (
-              <div key={metric.label}>
-                <div className="text-sm font-semibold text-zinc-100">
-                  {metric.value}
-                </div>
-                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+        <div
+          aria-hidden="true"
+          className="mt-6 flex items-center gap-1.5 border-t border-white/[0.06] pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300 transition-colors group-hover:text-amber-200"
+        >
+          <span>View concept</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </div>
       </div>
     </motion.article>
@@ -224,7 +170,7 @@ function ProjectCard({
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] =
-    useState<ProjectCaseStudy | null>(null);
+    useState<ProjectConcept | null>(null);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -253,19 +199,19 @@ export default function Projects() {
         >
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <Sparkles className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-300">
-                Selected Case Studies
+                Work
               </span>
             </div>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              Engineered for impact.
+              Interface concepts
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
-            A curated archive of interactive products, spatial interfaces, and
-            GPU-accelerated systems built from concept to production.
+            Each concept explores a different kind of interaction. Open a card
+            to read the idea behind it.
           </p>
         </motion.div>
 
@@ -295,7 +241,7 @@ export default function Projects() {
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-labelledby="case-study-modal-title"
+              aria-labelledby="concept-modal-title"
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -305,7 +251,7 @@ export default function Projects() {
             >
               <button
                 type="button"
-                aria-label="Close case study details"
+                aria-label="Close concept details"
                 onClick={() => setSelectedProject(null)}
                 className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#121212]/80 text-zinc-300 backdrop-blur-md transition-colors hover:border-amber-400/50 hover:text-white"
               >
@@ -315,7 +261,7 @@ export default function Projects() {
               <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10">
                 <img
                   src={selectedProject.image}
-                  alt={selectedProject.title}
+                  alt=""
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#161618] via-transparent to-transparent" />
@@ -327,7 +273,7 @@ export default function Projects() {
                     {selectedProject.index} &middot; {selectedProject.category}
                   </span>
                   <h3
-                    id="case-study-modal-title"
+                    id="concept-modal-title"
                     className="mt-2 text-3xl font-semibold tracking-tight text-white"
                   >
                     {selectedProject.title}
@@ -340,45 +286,22 @@ export default function Projects() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
                     <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      <Layers className="h-3.5 w-3.5 text-amber-400" />
-                      <span>The Challenge</span>
+                      <Lightbulb className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                      <h4>The idea</h4>
                     </div>
                     <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                      {selectedProject.challenge}
+                      {selectedProject.idea}
                     </p>
                   </div>
 
                   <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
                     <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      <Cpu className="h-3.5 w-3.5 text-amber-400" />
-                      <span>System Architecture</span>
+                      <Compass className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                      <h4>What it explores</h4>
                     </div>
                     <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                      {selectedProject.architecture}
+                      {selectedProject.explores}
                     </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <Gauge className="h-4 w-4 text-amber-400" />
-                    <span>
-                      Benchmarked at{" "}
-                      <strong className="text-zinc-200">
-                        {selectedProject.metrics[0]?.value}
-                      </strong>
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-zinc-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </div>

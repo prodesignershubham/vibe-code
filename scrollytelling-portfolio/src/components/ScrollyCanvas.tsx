@@ -214,13 +214,14 @@ export default function ScrollyCanvas() {
     <section
       id="reel"
       ref={containerRef}
-      aria-label="Interactive scrollytelling showcase"
+      aria-label="Intro"
       className="relative h-[500vh] w-full bg-[#121212]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#121212]">
         {/* HTML5 Canvas Sequence Renderer */}
         <canvas
           ref={canvasRef}
+          aria-hidden="true"
           className="absolute inset-0 block h-full w-full"
         />
 
@@ -243,11 +244,12 @@ export default function ScrollyCanvas() {
               initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
+              role="status"
               className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#121212]"
             >
               <div className="flex flex-col items-center gap-4">
                 <span className="font-mono text-xs uppercase tracking-[0.28em] text-zinc-400">
-                  Buffering Sequence
+                  Loading intro…
                 </span>
                 <div className="h-[2px] w-48 overflow-hidden rounded-full bg-white/10">
                   <div
